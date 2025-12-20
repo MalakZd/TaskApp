@@ -1,0 +1,16 @@
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\CreateProjectController.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\DashboardController.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\HomeController.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\KanbanController.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\database\Database.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\database\ProjectDAO.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\database\TaskDAO.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\MainApp.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\models\Project.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\models\Task.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\models\TaskStatus.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\models\User.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\services\AuthService.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\services\ProjectService.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\services\TaskService.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\utils\Validator.java
