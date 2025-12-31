@@ -52,6 +52,7 @@ public class KanbanController {
         projectTitle.setText(name);
         loadTasks();
     }
+    //test commit 2
 
     private void loadTasks() {
         clearColumn(todoColumn);
