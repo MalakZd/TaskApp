@@ -1,0 +1,12 @@
+org\taskapp\database\Database.class
+org\taskapp\database\TaskDAO.class
+org\taskapp\models\Project.class
+org\taskapp\models\Task.class
+org\taskapp\controllers\KanbanController.class
+org\taskapp\database\ProjectDAO.class
+org\taskapp\controllers\KanbanController$1.class
+org\taskapp\controllers\CreateProjectController.class
+org\taskapp\controllers\DashboardController.class
+org\taskapp\models\TaskStatus.class
+org\taskapp\MainApp.class
+org\taskapp\controllers\HomeController.class

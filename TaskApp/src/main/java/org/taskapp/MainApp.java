@@ -1,0 +1,48 @@
+package org.taskapp;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import org.taskapp.controllers.KanbanController;
+
+public class MainApp extends Application {
+
+    private static Stage primaryStage;
+
+    @Override
+    public void start(Stage stage) throws Exception {
+        primaryStage = stage;
+        showHomePage();
+    }
+
+    public static void showHomePage() throws Exception {
+        FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("/views/home.fxml"));
+        Parent root = loader.load();
+        primaryStage.setTitle("TaskApp - Mes Projets");
+        primaryStage.setScene(new Scene(root, 900, 600));
+        primaryStage.show();
+    }
+
+    public static void showKanbanPage(int projectId, String projectName) {
+        try {
+            FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("/views/kanban.fxml"));
+            Parent root = loader.load();
+
+            KanbanController controller = loader.getController();
+            controller.setProject(projectId, projectName);
+
+            Stage stage = new Stage();
+            stage.setTitle("Kanban - " + projectName);
+            stage.setScene(new Scene(root, 1000, 600));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}

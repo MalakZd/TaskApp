@@ -1,0 +1,77 @@
+/* Fond de la page avec gradient léger */
+.root {
+    -fx-background-color: linear-gradient(to bottom right, #f0f4f8, #dbe6f1);
+    -fx-padding: 30;
+    -fx-spacing: 20;
+    -fx-font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* Titre du dashboard */
+.dashboard-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+    -fx-padding: 10 0 20 0;
+}
+
+/* Bouton principal moderne */
+.btn-primary {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 12 25;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 5, 0, 0, 2);
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1e40af;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* FlowPane contenant les projets */
+#projectsPane {
+    -fx-background-color: transparent; /* pour laisser passer le gradient du root */
+    -fx-padding: 15;
+    -fx-hgap: 20;
+    -fx-vgap: 20;
+}
+
+
+/* Card projet */
+.project-card {
+    -fx-background-color: linear-gradient(to bottom right, #fef3c7, #fde68a);
+    -fx-padding: 20;
+    -fx-min-width: 200;
+    -fx-min-height: 120;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.project-card:hover {
+    -fx-background-color: linear-gradient(to bottom right, #fde68a, #fcd34d);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);
+}
+
+
+/* Exemple titre d'une card projet */
+.project-card-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+    -fx-padding: 0 0 10 0;
+}
+
+/* Progression ou détails de la card */
+.project-card-detail {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+}
