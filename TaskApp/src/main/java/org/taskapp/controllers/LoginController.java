@@ -26,16 +26,25 @@ public class LoginController {
         String password = passwordField.getText();
 
         User user = UserDAO.login(username, password);
-        if(user != null) {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION, "Bienvenue " + user.getFullname());
+
+        if (user != null) {
+
+            // 1️⃣ Enregistrer l'utilisateur connecté (IMPORTANT)
+            MainApp.setCurrentUser(user);
+
+            Alert alert = new Alert(Alert.AlertType.INFORMATION,
+                    "Bienvenue " + user.getFullname());
             alert.showAndWait();
 
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/home.fxml"));
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/views/home.fxml")
+                );
                 Parent root = loader.load();
 
+                // 2️⃣ Passer l'utilisateur au HomeController
                 HomeController controller = loader.getController();
-                controller.setUser(user); // <-- passe l'utilisateur connecté
+                controller.setUser(user);
 
                 Stage stage = (Stage) usernameField.getScene().getWindow();
                 stage.setScene(new Scene(root, 900, 600));
@@ -45,9 +54,16 @@ public class LoginController {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        }
 
+        } else {
+            // 3️⃣ Gestion login invalide
+            new Alert(
+                    Alert.AlertType.ERROR,
+                    "Nom d'utilisateur ou mot de passe incorrect"
+            ).showAndWait();
+        }
     }
+
 
 
     @FXML

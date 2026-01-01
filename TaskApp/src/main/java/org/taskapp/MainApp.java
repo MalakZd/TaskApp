@@ -6,12 +6,16 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.taskapp.controllers.KanbanController;
+import org.taskapp.controllers.HomeController;
 import org.taskapp.database.Database;
+import org.taskapp.models.User;
 
 
 public class MainApp extends Application {
 
     private static Stage primaryStage;
+    private static User currentUser;
+
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -27,10 +31,15 @@ public class MainApp extends Application {
     public static void showHomePage() throws Exception {
         FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("/views/home.fxml"));
         Parent root = loader.load();
+
+        HomeController controller = loader.getController();
+        controller.setUser(currentUser);
+
         primaryStage.setTitle("TaskApp - Mes Projets");
         primaryStage.setScene(new Scene(root, 900, 600));
         primaryStage.show();
     }
+
 
 
     public static void showKanbanPage(int projectId, String projectName) {
@@ -62,6 +71,28 @@ public class MainApp extends Application {
             e.printStackTrace();
         }
     }
+
+    public static void setCurrentUser(User user) {
+        currentUser = user;
+    }
+
+    public static User getCurrentUser() {
+        return currentUser;
+    }
+
+    public static void logout() throws Exception {
+        currentUser = null;
+
+        FXMLLoader loader = new FXMLLoader(
+                MainApp.class.getResource("/views/login.fxml")
+        );
+        Parent root = loader.load();
+
+        primaryStage.setScene(new Scene(root, 400, 450));
+        primaryStage.setTitle("Connexion");
+        primaryStage.show();
+    }
+
 
 
     public static void main(String[] args) {

@@ -23,6 +23,12 @@
                     style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand; -fx-padding: 10 20;"/>
             <TextField fx:id="searchField" promptText="Rechercher projet..."
                        style="-fx-background-radius: 12; -fx-padding: 8;"/>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label fx:id="userLabel" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button text="Déconnexion" onAction="#handleLogout"/>
+            </HBox>
+
+
         </HBox>
     </top>
 

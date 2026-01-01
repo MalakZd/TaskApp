@@ -18,22 +18,34 @@ public class HomeController {
     @FXML private TilePane projectsTile;
     @FXML private Button addProjectBtn;
     @FXML private TextField searchField;
+    @FXML private Label userLabel;
     private User currentUser;
+
+
+
+
 
     public void setUser(User user) {
         this.currentUser = user;
+
+        // Affichage utilisateur connecté
+        userLabel.setText("👤 " + user.getFullname());
+
+        // Charger SES projets
+        loadProjects();
     }
+
+
 
     private List<Project> projects = new ArrayList<>();
 
     @FXML
     public void initialize() {
-        loadProjects();
-
         addProjectBtn.setOnAction(e -> showAddProjectDialog());
-
         searchField.textProperty().addListener((obs, oldVal, newVal) -> filterProjects(newVal));
     }
+
+
 
     private void loadProjects() {
         if(currentUser != null) {
@@ -98,8 +110,12 @@ public class HomeController {
 
         dialog.showAndWait().ifPresent(name -> {
             if (!name.trim().isEmpty() && currentUser != null) {
-                Project newProject = new Project(name, "", currentUser.getId());
-                ProjectDAO.insert(newProject); // insertion dans la base
+                ProjectDAO.createProject(
+                        new Project(name, ""),
+                        currentUser.getId()
+                );
+                loadProjects();
+
                 loadProjects(); // recharge la vue
             }
         });
@@ -129,4 +145,13 @@ public class HomeController {
             }
         }
     }
+    @FXML
+    private void handleLogout() {
+        try {
+            MainApp.logout();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 }
