@@ -1,6 +1,7 @@
 package org.taskapp.database;
 
 import org.taskapp.models.Project;
+import org.taskapp.models.User;
 import java.sql.*;
 import java.util.*;
 
@@ -78,6 +79,38 @@ public class ProjectDAO {
         return projects;
     }
 
+
+    public static List<User> findMembers(int projectId) {
+        List<User> users = new ArrayList<>();
+
+        String sql = """
+            SELECT u.*
+            FROM users u
+            JOIN project_users pu ON u.id = pu.user_id
+            WHERE pu.project_id = ?
+        """;
+
+        try (Connection conn = Database.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, projectId);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                users.add(new User(
+                        rs.getInt("id"),
+                        rs.getString("username"),
+                        rs.getString("fullname"),
+                        rs.getString("email")
+                ));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return users;
+    }
 
 
     public static void delete(int id) {
