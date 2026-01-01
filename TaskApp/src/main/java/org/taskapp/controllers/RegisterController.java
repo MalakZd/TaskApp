@@ -24,6 +24,7 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import org.taskapp.database.UserDAO;
 import org.taskapp.models.User;
+import org.taskapp.MainApp;
 
 
 
@@ -48,24 +49,20 @@ public class RegisterController {
         }
 
         User user = new User(0, username, fullname, email);
-        UserDAO.insert(user, password); // modifier DAO pour inclure mot de passe
+        UserDAO.insert(user, password);
 
         Alert alert = new Alert(Alert.AlertType.INFORMATION, "Utilisateur créé !");
         alert.showAndWait();
 
-        // fermer la fenêtre ou retourner au login
+        // 🔥 Passer au formulaire de login via MainApp
+        MainApp.showLoginPage();
     }
+
     @FXML
     private void openLogin() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/login.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) usernameField.getScene().getWindow();
-            stage.setScene(new Scene(root, 400, 400));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        MainApp.showLoginPage();
     }
+
 
 }
 

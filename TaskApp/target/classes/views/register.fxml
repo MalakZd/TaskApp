@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -18,7 +15,8 @@
     <TextField fx:id="fullnameField" promptText="Nom complet" prefWidth="250"/>
     <TextField fx:id="emailField" promptText="Email" prefWidth="250"/>
 
-    <Button text="S'inscrire" onAction="#handleRegister" prefWidth="150" style="-fx-background-color: #10b981; -fx-text-fill: white;"/>
+    <Button text="S'inscrire" onAction="#handleRegister" prefWidth="150"
+            style="-fx-background-color: #10b981; -fx-text-fill: white;"/>
 
     <HBox spacing="5" alignment="CENTER">
         <Label text="Déjà inscrit ?"/>

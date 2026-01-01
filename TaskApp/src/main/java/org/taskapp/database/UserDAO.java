@@ -35,15 +35,18 @@ public class UserDAO {
                      "INSERT INTO users(username, password, fullname, email) VALUES (?, ?, ?, ?)")) {
 
             stmt.setString(1, user.getUsername());
-            stmt.setString(2, password); // pour tester, clair
+            stmt.setString(2, password);
             stmt.setString(3, user.getFullname());
             stmt.setString(4, user.getEmail());
+
             stmt.executeUpdate();
+            System.out.println("✔ User inserted: " + user.getUsername());
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
+
 
     public static User login(String username, String password) {
         try (Connection conn = Database.getConnection();

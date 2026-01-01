@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.taskapp.database.UserDAO;
 import org.taskapp.models.User;
+import org.taskapp.MainApp;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -43,7 +44,7 @@ public class LoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/register.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) usernameField.getScene().getWindow();
-            stage.setScene(new Scene(root, 400, 400));
+            stage.setScene(new Scene(root, 400, 450));
         } catch (Exception e) {
             e.printStackTrace();
         }

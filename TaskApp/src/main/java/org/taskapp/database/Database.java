@@ -4,7 +4,7 @@ import java.sql.*;
 
 public class Database {
 
-    private static final String URL = "jdbc:sqlite:taskapp.db";
+    private static final String URL = "jdbc:sqlite:data/taskapp.db";
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL);
@@ -13,6 +13,16 @@ public class Database {
     public static void initialize() {
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement()) {
+
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS users (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT UNIQUE,
+                    password TEXT,
+                    fullname TEXT,
+                    email TEXT
+                );
+            """);
 
             stmt.execute("""
                 CREATE TABLE IF NOT EXISTS projects (
@@ -30,11 +40,13 @@ public class Database {
                     description TEXT,
                     priority TEXT,
                     status TEXT,
-                    FOREIGN KEY(project_id) REFERENCES projects(id)
+                    assigned_user_id INTEGER,
+                    FOREIGN KEY(project_id) REFERENCES projects(id),
+                    FOREIGN KEY(assigned_user_id) REFERENCES users(id)
                 );
             """);
 
-            System.out.println("✔ Database initialized");
+            System.out.println("✔ Database initialized at data/taskapp.db");
 
         } catch (SQLException e) {
             e.printStackTrace();

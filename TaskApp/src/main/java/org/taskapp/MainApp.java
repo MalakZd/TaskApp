@@ -6,6 +6,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.taskapp.controllers.KanbanController;
+import org.taskapp.database.Database;
+
 
 public class MainApp extends Application {
 
@@ -13,6 +15,7 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+        Database.initialize();
         primaryStage = stage;
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/login.fxml"));
         Parent root = loader.load();
@@ -45,6 +48,20 @@ public class MainApp extends Application {
             e.printStackTrace();
         }
     }
+
+    public static void showLoginPage() {
+        try {
+            FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("/views/login.fxml"));
+            Parent root = loader.load();
+
+            primaryStage.setScene(new Scene(root, 400, 450)); // ⚠️ taille cohérente
+            primaryStage.setTitle("Connexion");
+            primaryStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 
     public static void main(String[] args) {
         launch(args);
