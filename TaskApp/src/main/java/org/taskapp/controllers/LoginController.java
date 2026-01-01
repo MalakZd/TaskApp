@@ -27,16 +27,28 @@ public class LoginController {
 
         User user = UserDAO.login(username, password);
         if(user != null) {
-            // connecter l'utilisateur
             Alert alert = new Alert(Alert.AlertType.INFORMATION, "Bienvenue " + user.getFullname());
             alert.showAndWait();
 
-            // ouvrir la fenêtre HomeController
-        } else {
-            Alert alert = new Alert(Alert.AlertType.ERROR, "Nom d'utilisateur ou mot de passe incorrect");
-            alert.showAndWait();
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/home.fxml"));
+                Parent root = loader.load();
+
+                HomeController controller = loader.getController();
+                controller.setUser(user); // <-- passe l'utilisateur connecté
+
+                Stage stage = (Stage) usernameField.getScene().getWindow();
+                stage.setScene(new Scene(root, 900, 600));
+                stage.setTitle("TaskApp - Mes Projets");
+                stage.show();
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
+
     }
+
 
     @FXML
     private void openRegister() {

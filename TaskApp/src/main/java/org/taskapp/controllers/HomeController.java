@@ -8,6 +8,7 @@ import javafx.geometry.Pos;
 import org.taskapp.MainApp;
 import org.taskapp.database.ProjectDAO;
 import org.taskapp.models.Project;
+import org.taskapp.models.User;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +18,11 @@ public class HomeController {
     @FXML private TilePane projectsTile;
     @FXML private Button addProjectBtn;
     @FXML private TextField searchField;
+    private User currentUser;
+
+    public void setUser(User user) {
+        this.currentUser = user;
+    }
 
     private List<Project> projects = new ArrayList<>();
 
@@ -30,9 +36,14 @@ public class HomeController {
     }
 
     private void loadProjects() {
-        projects = ProjectDAO.findAll(); // ✅ Charger depuis SQLite
+        if(currentUser != null) {
+            projects = ProjectDAO.findByUser(currentUser.getId());
+        } else {
+            projects = new ArrayList<>();
+        }
         refreshProjectView();
     }
+
 
     private void refreshProjectView() {
         projectsTile.getChildren().clear();
@@ -86,12 +97,15 @@ public class HomeController {
         dialog.setContentText("Nom du projet :");
 
         dialog.showAndWait().ifPresent(name -> {
-            if (!name.trim().isEmpty()) {
-                ProjectDAO.insert(new Project(name, "")); // ✅ Sauvegarde SQLite
-                loadProjects();
+            if (!name.trim().isEmpty() && currentUser != null) {
+                Project newProject = new Project(name, "", currentUser.getId());
+                ProjectDAO.insert(newProject); // insertion dans la base
+                loadProjects(); // recharge la vue
             }
         });
     }
+
+
 
     private void showEditProjectDialog(Project p) {
         TextInputDialog dialog = new TextInputDialog(p.getName());

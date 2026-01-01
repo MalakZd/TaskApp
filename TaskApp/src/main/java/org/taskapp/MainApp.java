@@ -32,6 +32,7 @@ public class MainApp extends Application {
         primaryStage.show();
     }
 
+
     public static void showKanbanPage(int projectId, String projectName) {
         try {
             FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("/views/kanban.fxml"));
