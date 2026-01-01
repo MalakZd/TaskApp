@@ -2,9 +2,12 @@ C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taska
 C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\DashboardController.java
 C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\HomeController.java
 C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\KanbanController.java
+C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\LoginController.java
+C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\RegisterController.java
 C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\database\Database.java
 C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\database\ProjectDAO.java
 C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\database\TaskDAO.java
+C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\database\UserDAO.java
 C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\MainApp.java
 C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\models\Project.java
 C:\Users\makta\OneDrive\Documents\GitHub\TaskApp\TaskApp\src\main\java\org\taskapp\models\Task.java

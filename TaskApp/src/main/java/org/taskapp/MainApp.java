@@ -14,7 +14,11 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         primaryStage = stage;
-        showHomePage();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/login.fxml"));
+        Parent root = loader.load();
+        primaryStage.setTitle("TaskApp - Connexion");
+        primaryStage.setScene(new Scene(root, 400, 400));
+        primaryStage.show();
     }
 
     public static void showHomePage() throws Exception {
