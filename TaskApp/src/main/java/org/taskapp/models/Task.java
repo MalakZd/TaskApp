@@ -8,6 +8,11 @@ public class Task {
     private String description;
     private String priority;
     private TaskStatus status;
+    private User assignedUser;
+
+    public void setAssignedUser(User user) { this.assignedUser = user; }
+    public User getAssignedUser() { return assignedUser; }
+
 
     public Task(int id, int projectId, String title, String description, String priority, TaskStatus status) {
         this.id = id;

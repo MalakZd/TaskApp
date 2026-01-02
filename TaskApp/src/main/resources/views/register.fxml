@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.taskapp.controllers.RegisterController"
+      alignment="CENTER" spacing="10" style="-fx-padding: 30;">
+
+    <Label text="Inscription à TaskApp" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="usernameField" promptText="Nom d'utilisateur" prefWidth="250"/>
+    <PasswordField fx:id="passwordField" promptText="Mot de passe" prefWidth="250"/>
+    <TextField fx:id="fullnameField" promptText="Nom complet" prefWidth="250"/>
+    <TextField fx:id="emailField" promptText="Email" prefWidth="250"/>
+
+    <Button text="S'inscrire" onAction="#handleRegister" prefWidth="150"
+            style="-fx-background-color: #10b981; -fx-text-fill: white;"/>
+
+    <HBox spacing="5" alignment="CENTER">
+        <Label text="Déjà inscrit ?"/>
+        <Hyperlink text="Se connecter" onAction="#openLogin"/>
+    </HBox>
+</VBox>

@@ -28,6 +28,7 @@ public class KanbanController {
 
     private int projectId;
 
+
     @FXML
     private void initialize() {
         // Setup drag & drop
