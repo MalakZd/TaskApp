@@ -2,9 +2,13 @@ C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\contro
 C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\DashboardController.java
 C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\HomeController.java
 C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\KanbanController.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\LoginController.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\MainController.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\controllers\RegisterController.java
 C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\database\Database.java
 C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\database\ProjectDAO.java
 C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\database\TaskDAO.java
+C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\database\UserDAO.java
 C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\MainApp.java
 C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\models\Project.java
 C:\Users\Malak\OneDrive\Desktop\TaskApp\TaskApp\src\main\java\org\taskapp\models\Task.java

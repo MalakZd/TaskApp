@@ -10,5 +10,8 @@
         <module name="taskapp" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="data" target="25" />
+    </bytecodeTargetLevel>
   </component>
 </project>
