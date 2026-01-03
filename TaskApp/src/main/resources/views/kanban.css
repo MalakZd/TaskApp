@@ -1,0 +1,100 @@
+/* Fond de la page */
+.root {
+    -fx-background-color: linear-gradient(to bottom right, #e0f2ff, #fff9e0);
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+/* Colonnes Kanban */
+.task-column {
+    -fx-background-radius: 14;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 4);
+}
+
+/* Cartes */
+.task-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 10;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5,0,0,2);
+}
+
+/* Badges de priorité */
+.priority-high {
+    -fx-background-color: #ef4444; /* rouge */
+    -fx-text-fill: white;
+    -fx-padding: 2 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 12px;
+}
+
+.priority-medium {
+    -fx-background-color: #f97316; /* orange */
+    -fx-text-fill: white;
+    -fx-padding: 2 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 12px;
+}
+
+.priority-low {
+    -fx-background-color: #10b981; /* vert */
+    -fx-text-fill: white;
+    -fx-padding: 2 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 12px;
+}
+
+/* Boutons “➕” et autres */
+.button {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4,0,0,2);
+}
+
+.button:hover {
+    -fx-background-color: #2563eb;
+}
+
+/* ComboBox et TextField */
+.combo-box, .text-field {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 4 6;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+}
+
+/* Popups Dialog */
+.dialog-pane {
+    -fx-background-color: #f0f9ff;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+}
+
+.dialog-pane .button {
+    -fx-background-color: #3b82f6;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: #2563eb;
+}
+
+/* Membres FlowPane */
+#membersContainer {
+    -fx-background-color: #fef3c7;
+    -fx-padding: 10;
+    -fx-background-radius: 12;
+    -fx-hgap: 8;
+    -fx-vgap: 8;
+}
+#membersContainer Label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a8a;
+}

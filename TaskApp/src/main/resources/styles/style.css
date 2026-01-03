@@ -1,0 +1,92 @@
+/* ----------------- ROOT ----------------- */
+.root {
+    -fx-background-color: linear-gradient(to bottom right, #e0f2fe, #f0f9ff);
+    -fx-padding: 30;
+    -fx-spacing: 20;
+    -fx-font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ----------------- TITRE ----------------- */
+.dashboard-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+    -fx-padding: 10 0 20 0;
+}
+
+/* ----------------- BOUTON PRINCIPAL ----------------- */
+.btn-primary {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 15;
+    -fx-padding: 12 25;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 6, 0, 0, 3);
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #2563eb;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.35), 8, 0, 0, 4);
+}
+
+/* ----------------- FLOWPANE ----------------- */
+#projectsPane {
+    -fx-background-color: transparent;
+    -fx-hgap: 20;
+    -fx-vgap: 20;
+    -fx-padding: 10;
+}
+
+/* ----------------- CARD PROJET ----------------- */
+.project-card {
+    -fx-background-color: linear-gradient(to bottom right, #fef9c3, #fde68a);
+    -fx-padding: 20;
+    -fx-min-width: 200;
+    -fx-min-height: 130;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s ease-in-out;
+    -fx-border-color: rgba(0,0,0,0.05);
+    -fx-border-radius: 15;
+}
+
+/* Hover card */
+.project-card:hover {
+    -fx-background-color: linear-gradient(to bottom right, #fde68a, #facc15);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);
+}
+
+/* ----------------- LABEL TITRE CARD ----------------- */
+.project-card-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+/* ----------------- DETAIL CARD ----------------- */
+.project-card-detail {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+}
+
+/* ----------------- EXEMPLE POUR UNE PETITE BARRE DE PROGRESSION ----------------- */
+.project-card-progress {
+    -fx-background-color: #dbeafe;
+    -fx-background-radius: 10;
+    -fx-padding: 3;
+}
+
+.project-card-progress-inner {
+    -fx-background-color: #3b82f6;
+    -fx-background-radius: 10;
+    -fx-pref-width: 50%; /* exemple 50% progression */
+    -fx-min-height: 8;
+}
+

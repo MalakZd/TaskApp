@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.taskapp.controllers.KanbanController"
+            stylesheets="@kanban.css">
+
+    <!-- Top Bar -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #e0f2ff; -fx-padding: 10;">
+
+            <!-- Titre et ajout de colonne -->
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <Label fx:id="projectTitle" text="Tableau Kanban"
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+                <Button fx:id="addColumnBtn" text="➕ Nouvelle Colonne" styleClass="btn-add-column"/>
+            </HBox>
+
+            <!-- Filtres + Recherche + Membres sur la même ligne -->
+            <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding:5;">
+                <Label text="Filtrer par priorité:"/>
+                <ComboBox fx:id="priorityFilterBox" styleClass="combo-filter"/>
+                <Label text="Rechercher:"/>
+                <TextField fx:id="searchField" promptText="Rechercher..." styleClass="text-field-filter"/>
+
+                <!-- Membres du projet alignés horizontalement -->
+                <FlowPane fx:id="membersContainer" hgap="8" vgap="5" alignment="CENTER_LEFT"
+                          prefWrapLength="600"/>
+            </HBox>
+        </VBox>
+    </top>
+
+
+
+    <!-- Center: Kanban Columns -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background:transparent; -fx-padding:5;">
+            <HBox fx:id="columnsContainer" spacing="20" style="-fx-padding: 15;"/>
+        </ScrollPane>
+    </center>
+</BorderPane>

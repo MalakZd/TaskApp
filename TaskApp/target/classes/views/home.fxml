@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.taskapp.controllers.HomeController"
+            style="-fx-background-color: #f0f4f8;">
+
+    <!-- Side Bar Fixe -->
+    <left>
+        <VBox spacing="20" alignment="TOP_CENTER"
+              style="-fx-background-color: #1e3a8a; -fx-padding: 20;" prefWidth="180">
+            <Label text="TaskApp" style="-fx-text-fill:white; -fx-font-size:22px; -fx-font-weight:bold;"/>
+            <Button fx:id="homeBtn" text="🏠 Home" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14px;"/>
+            <Button fx:id="profileBtn" text="👤 Profile" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14px;"/>
+            <Button fx:id="kanbanBtn" text="🗂 Kanban" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14px;"/>
+        </VBox>
+    </left>
+
+
+    <!-- Top Bar -->
+    <top>
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <style>
+                -fx-background-color: linear-gradient(to right, #4f46e5, #3b82f6);
+            </style>
+
+            <Label text="Mes Projets" style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Button fx:id="addProjectBtn" text="➕ Nouveau Projet"
+                    style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand; -fx-padding: 10 20;"/>
+            <TextField fx:id="searchField" promptText="Rechercher projet..."
+                       style="-fx-background-radius: 12; -fx-padding: 8;"/>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label fx:id="userLabel" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button text="Déconnexion" onAction="#handleLogout"/>
+            </HBox>
+
+
+        </HBox>
+    </top>
+
+    <!-- Center Projects Grid -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background: transparent;">
+            <TilePane fx:id="projectsTile" hgap="20" vgap="20">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+            </TilePane>
+        </ScrollPane>
+    </center>
+</BorderPane>
