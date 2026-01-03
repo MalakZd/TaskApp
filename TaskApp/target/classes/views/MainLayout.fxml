@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.taskapp.controllers.MainController"
+            prefWidth="900" prefHeight="600">
+
+    <!-- Side Bar Fixe -->
+    <left>
+        <VBox fx:id="sideBar" spacing="20" alignment="TOP_CENTER"
+              style="-fx-background-color: #1e3a8a; -fx-padding: 20;" prefWidth="180">
+            <Label text="TaskApp" style="-fx-text-fill:white; -fx-font-size:22px; -fx-font-weight:bold;"/>
+            <Button fx:id="homeBtn" text="🏠 Home" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14px;"/>
+            <Button fx:id="profileBtn" text="👤 Profile" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14px;"/>
+            <Button fx:id="kanbanBtn" text="🗂 Kanban" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14px;"/>
+        </VBox>
+    </left>
+
+    <!-- Main Content -->
+    <center>
+        <StackPane fx:id="mainContent" style="-fx-background-color: #f0f4f8;"/>
+    </center>
+
+</BorderPane>

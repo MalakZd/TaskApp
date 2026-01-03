@@ -4,5 +4,5 @@ public enum TaskStatus {
     TODO,
     IN_PROGRESS,
     DONE,
-    TO_VALIDATE  // nouvelle colonne
+    TO_VALIDATE
 }

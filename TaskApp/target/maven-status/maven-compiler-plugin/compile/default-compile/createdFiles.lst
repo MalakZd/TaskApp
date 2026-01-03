@@ -3,6 +3,7 @@ org\taskapp\models\User.class
 org\taskapp\controllers\CreateProjectController.class
 org\taskapp\controllers\DashboardController.class
 org\taskapp\models\TaskStatus.class
+org\taskapp\controllers\MainController.class
 org\taskapp\controllers\RegisterController.class
 org\taskapp\controllers\LoginController.class
 org\taskapp\database\Database.class

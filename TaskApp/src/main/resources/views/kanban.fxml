@@ -10,56 +10,35 @@
 
     <!-- Top Bar -->
     <top>
-        <VBox spacing="10">
-            <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-background-color: #ffffff; -fx-padding: 20;">
+        <VBox spacing="10" style="-fx-background-color: #e0f2ff; -fx-padding: 10;">
+
+            <!-- Titre et ajout de colonne -->
+            <HBox spacing="20" alignment="CENTER_LEFT">
                 <Label fx:id="projectTitle" text="Tableau Kanban"
-                       style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
-                <Button fx:id="addTaskBtn" text="➕ Nouvelle Tâche" styleClass="btn-primary"/>
-                <Button fx:id="addColumnBtn" text="➕ Nouvelle Colonne" styleClass="btn-primary"/>
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+                <Button fx:id="addColumnBtn" text="➕ Nouvelle Colonne" styleClass="btn-add-column"/>
             </HBox>
 
-            <!-- Filtres -->
-            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-bar">
+            <!-- Filtres + Recherche + Membres sur la même ligne -->
+            <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding:5;">
                 <Label text="Filtrer par priorité:"/>
-                <ComboBox fx:id="priorityFilterBox"/>
+                <ComboBox fx:id="priorityFilterBox" styleClass="combo-filter"/>
                 <Label text="Rechercher:"/>
-                <TextField fx:id="searchField" promptText="Rechercher..."/>
+                <TextField fx:id="searchField" promptText="Rechercher..." styleClass="text-field-filter"/>
+
+                <!-- Membres du projet alignés horizontalement -->
+                <FlowPane fx:id="membersContainer" hgap="8" vgap="5" alignment="CENTER_LEFT"
+                          prefWrapLength="600"/>
             </HBox>
         </VBox>
     </top>
 
 
+
     <!-- Center: Kanban Columns -->
     <center>
-        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background: transparent;">
-            <HBox fx:id="columnsContainer" spacing="20" style="-fx-padding: 20;">
-
-                <!-- To Do Column -->
-                <VBox fx:id="todoColumn" spacing="10" alignment="TOP_CENTER"
-                      style="-fx-background-color: #eef2ff; -fx-background-radius: 12; -fx-padding: 15;">
-                    <Label text="À Faire" style="-fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: #4f46e5;"/>
-                </VBox>
-
-                <!-- In Progress Column -->
-                <VBox fx:id="inProgressColumn" spacing="10" alignment="TOP_CENTER"
-                      style="-fx-background-color: #fff7ed; -fx-background-radius: 12; -fx-padding: 15;">
-                    <Label text="En Cours" style="-fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: #f59e0b;"/>
-                </VBox>
-
-                <!-- Done Column -->
-                <VBox fx:id="doneColumn" spacing="10" alignment="TOP_CENTER"
-                      style="-fx-background-color: #ecfdf5; -fx-background-radius: 12; -fx-padding: 15;">
-                    <Label text="Terminé" style="-fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: #10b981;"/>
-                </VBox>
-
-                <!-- Nouvelle colonne "À Valider" -->
-                <VBox fx:id="toValidateColumn" spacing="10" alignment="TOP_CENTER"
-                      style="-fx-background-color: #fff0f6; -fx-background-radius: 12; -fx-padding: 15;">
-                    <Label text="À Valider" style="-fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: #db2777;"/>
-                </VBox>
-
-            </HBox>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background:transparent; -fx-padding:5;">
+            <HBox fx:id="columnsContainer" spacing="20" style="-fx-padding: 15;"/>
         </ScrollPane>
     </center>
-
 </BorderPane>
