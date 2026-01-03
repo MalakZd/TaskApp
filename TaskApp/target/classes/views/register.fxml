@@ -10,10 +10,18 @@
 
     <Label text="Inscription à TaskApp" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
 
-    <TextField fx:id="usernameField" promptText="Nom d'utilisateur" prefWidth="250"/>
-    <PasswordField fx:id="passwordField" promptText="Mot de passe" prefWidth="250"/>
     <TextField fx:id="fullnameField" promptText="Nom complet" prefWidth="250"/>
+    <TextField fx:id="usernameField" promptText="Nom d'utilisateur" prefWidth="250"/>
     <TextField fx:id="emailField" promptText="Email" prefWidth="250"/>
+    <PasswordField fx:id="passwordField"
+                   promptText="Mot de passe"
+                   prefWidth="250"/>
+
+    <PasswordField fx:id="confirmPasswordField"
+                   promptText="Confirmer le mot de passe"
+                   prefWidth="250"/>
+
+
 
     <Button text="S'inscrire" onAction="#handleRegister" prefWidth="150"
             style="-fx-background-color: #10b981; -fx-text-fill: white;"/>

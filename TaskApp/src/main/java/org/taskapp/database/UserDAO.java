@@ -1,7 +1,7 @@
 package org.taskapp.database;
 
 import org.taskapp.models.User;
-
+import org.taskapp.utils.PasswordUtils;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -87,28 +87,59 @@ public class UserDAO {
     }
 
 
+//    public static User login(String username, String password) {
+//        try (Connection conn = Database.getConnection();
+//             PreparedStatement stmt = conn.prepareStatement(
+//                     "SELECT * FROM users WHERE username=? AND password=?")) {
+//
+//            stmt.setString(1, username);
+//            stmt.setString(2, password);
+//
+//            ResultSet rs = stmt.executeQuery();
+//            if(rs.next()) {
+//                return new User(
+//                        rs.getInt("id"),
+//                        rs.getString("username"),
+//                        rs.getString("fullname"),
+//                        rs.getString("email")
+//                );
+//            }
+//
+//        } catch (SQLException e) {
+//            e.printStackTrace();
+//        }
+//        return null;
+//    }
+
     public static User login(String username, String password) {
+
+        String sql = "SELECT * FROM users WHERE username = ?";
+
         try (Connection conn = Database.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(
-                     "SELECT * FROM users WHERE username=? AND password=?")) {
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, username);
-            stmt.setString(2, password);
-
             ResultSet rs = stmt.executeQuery();
-            if(rs.next()) {
-                return new User(
-                        rs.getInt("id"),
-                        rs.getString("username"),
-                        rs.getString("fullname"),
-                        rs.getString("email")
-                );
+
+            if (rs.next()) {
+                String hashedPassword = rs.getString("password");
+
+                if (PasswordUtils.verifyPassword(password, hashedPassword)) {
+                    return new User(
+                            rs.getInt("id"),
+                            rs.getString("username"),
+                            rs.getString("fullname"),
+                            rs.getString("email")
+                    );
+                }
             }
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
         return null;
     }
+
 
 }

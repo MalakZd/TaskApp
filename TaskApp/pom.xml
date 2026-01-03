@@ -15,6 +15,7 @@
         <javafx.version>21</javafx.version>
     </properties>
 
+
     <dependencies>
         <!-- JavaFX -->
         <dependency>
@@ -36,6 +37,12 @@
             <version>3.41.2.1</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+
         <!-- JSON (optionnel) -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
@@ -43,6 +50,8 @@
             <version>2.11.0</version>
         </dependency>
     </dependencies>
+
+
 
     <build>
         <plugins>
@@ -56,5 +65,7 @@
             </plugin>
         </plugins>
     </build>
+
+
 
 </project>

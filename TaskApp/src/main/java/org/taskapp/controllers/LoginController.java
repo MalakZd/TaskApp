@@ -5,6 +5,7 @@ import javafx.scene.control.*;
 import org.taskapp.database.UserDAO;
 import org.taskapp.models.User;
 import org.taskapp.MainApp;
+import org.taskapp.utils.PasswordUtils;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
